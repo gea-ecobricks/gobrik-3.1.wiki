@@ -49,7 +49,7 @@ Buwana accounts use a database seperate from GoBrik.  This is the EarthenAuth Da
 | **messages_tb**        | Holds the content of messages, their associated conversation ID, and media information.              | Active  |
 | **message_status_tb**  | Tracks the status of messages, including whether they are sent, delivered, or read.                  | Active  |
 | **participants_tb**    | Manages participants in conversations, including their membership status and activity in specific conversations. | Active  |
-| **users_tb**           | Stores user information, such as personal details, login credentials, and geographical data.         | Active  |
+| **[users_tb](Buwana-Users-Table)**           | Stores user information, such as personal details, login credentials, and geographical data.         | Active  |
 | **watersheds_countries** | Links watersheds to the countries they span.                                                       | Paused  |
 | **watersheds_tb**      | Contains information about watersheds, including their names, geographical data, and related environmental information. | Paused  |
 
