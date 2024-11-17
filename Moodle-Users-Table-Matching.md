@@ -2,19 +2,19 @@ We're on track in our [Road Map](Road-Map) to link our Buwana Accounts with our 
 
 | Field Name            | Type      | Length | Buwana Match |
 |------------------------|-----------|--------|--------------|
-| **id**                | int       | 10     |              |
+| **id**                | int       | 10     | user_id        |
 | **auth**              | char      | 20     |              |
 | **confirmed**         | int       | 1      |              |
 | **policyagreed**      | int       | 1      |              |
 | **deleted**           | int       | 1      |              |
 | **suspended**         | int       | 1      |              |
 | **mnethostid**        | int       | 10     |              |
-| **username**          | char      | 100    |              |
+| **username**          | char      | 100    | username         |
 | **password**          | char      | 255    |              |
 | **idnumber**          | char      | 255    |              |
-| **firstname**         | char      | 100    |              |
-| **lastname**          | char      | 100    |              |
-| **email**             | char      | 100    |              |
+| **firstname**         | char      | 100    | first_name             |
+| **lastname**          | char      | 100    | last_name             |
+| **email**             | char      | 100    | email_addr             |
 | **emailstop**         | int       | 1      |              |
 | **phone1**            | char      | 20     |              |
 | **phone2**            | char      | 20     |              |
