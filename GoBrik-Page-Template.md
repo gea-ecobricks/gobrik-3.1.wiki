@@ -5,7 +5,9 @@ https://github.com/gea-ecobricks/gobrik-3.0/blob/main/en/login.php
 
 Let's go step by step through the page layout:
 
-## 1. Call the authentication helper.  This loads all the generic functions for our pages.  In particular login and session functions that set the value of is_logged_in.  Error reporting can also be turned off and on this page for the entire app (i.e. for beta vs live).
+## 1. Call the authentication helper.  
+
+This loads all the generic functions for our pages.  In particular login and session functions that set the value of is_logged_in.  Error reporting can also be turned off and on this page for the entire app (i.e. for beta vs live).
 
 require_once '../earthenAuth_helper.php'; 
 
@@ -18,14 +20,16 @@ $lastModified = date("Y-m-d\TH:i:s\Z", filemtime(__FILE__));
 
 This sets up the page variable so that we can load the relevants include and meta pages.  The variable also freshens the css and js files for the page.
 
-## 3.  Then we check if the user is already logged in:
+## 3.  Check if the user is logged in
 
 
 // Check if user is logged in and session active
 if ($is_logged_in) {
     $buwana_id = $_SESSION['buwana_id'] ?? ''; // Retrieve buwana_id from session
 
-## 4.  If so then we grab the user's core data for the layout of the page:
+## 4.  If so, grab the user's core data
+
+These variables are set for use later in the layout of the page:
 
     // Fetch the user's location data
     $user_continent_icon = getUserContinent($buwana_conn, $buwana_id);
@@ -34,7 +38,8 @@ if ($is_logged_in) {
     $gea_status = getGEA_status($buwana_id);
     $user_community_name = getCommunityName($buwana_conn, $buwana_id);
     $first_name = getFirstName($buwana_conn, $buwana_id);
-## 3. Load the custom css, header and custom meta-tags
+
+
 
 ## 3 B.  If the user is not logged in, often we'll direct to login:
 
@@ -47,7 +52,7 @@ if ($is_logged_in) {
     exit();
 }
 
-4.  Layout the page specic assets:
+## 4. Load the custom css, header and custom meta-tags
 
 `<?php require_once ("../includes/login-inc.php");?>`
 
