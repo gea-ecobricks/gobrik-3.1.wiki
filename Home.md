@@ -2,7 +2,7 @@
 
 Here we document the way our app's code works in order to maintain and develop GoBrik into the future according to our 2024 [road map](Road-Map).
 
-GoBrik 3.0 is built upon our own Buwana account credential system using the earthenAuth database.  For the moment, the core functionality of the system is included here in the GoBrik 3 repository.  
+GoBrik 3.0 is built upon our GoBrik database and our own Buwana account credential system using the earthenAuth database.  For the moment, the core functionality of the system is included here in the GoBrik 3 repository.  
 
 Here is a breakdown of the repository's directories:
 
@@ -53,6 +53,50 @@ Buwana accounts use a database seperate from GoBrik.  This is the EarthenAuth Da
 | **watersheds_countries** | Links watersheds to the countries they span.                                                       | Paused  |
 | **watersheds_tb**      | Contains information about watersheds, including their names, geographical data, and related environmental information. | Paused  |
 
+
+## GoBrik Ecobricker Database
+
+| Table Name                | Rows     | Type      | Collation           | Size         | Overhead |
+|---------------------------|----------|-----------|---------------------|--------------|----------|
+| **communities_tb**        | 2,945    | MyISAM    | utf8mb4_general_ci  | 318.0 KiB    | 76 B     |
+| **continents_tb**         | 8        | InnoDB    | latin1_swedish_ci   | 16.0 KiB     | -        |
+| **countries_tb**          | 149      | InnoDB    | utf8mb4_unicode_ci  | 96.0 KiB     | -        |
+| **load_brk_transaction**  | 150,726  | MyISAM    | utf8mb4_general_ci  | 111.7 MiB    | -        |
+| **load_cash_transaction** | 1,389    | MyISAM    | utf8mb4_general_ci  | 2.0 MiB      | -        |
+| **tb_brk_transaction**    | 164,328  | MyISAM    | utf8mb4_general_ci  | 60.0 MiB     | -        |
+| **tb_cash_transaction**   | 1,389    | MyISAM    | utf8mb4_general_ci  | 491.4 KiB    | -        |
+| **tb_ecobrickers**        | 24,969   | InnoDB    | utf8mb4_general_ci  | 20.5 MiB     | -        |
+| **tb_ecobrickers_zero**   | 5,163    | MyISAM    | utf8mb4_general_ci  | 612.0 KiB    | -        |
+| **tb_ecobricks**          | ~122,105 | InnoDB    | utf8mb4_general_ci  | 89.2 MiB     | -        |
+| **tb_projects**           | 63       | MyISAM    | utf8mb4_general_ci  | 43.1 KiB     | -        |
+| **tb_static_calc_data**   | 1        | MyISAM    | utf8mb4_general_ci  | 2.1 KiB      | -        |
+| **tb_temp_YMDT**          | 136      | MyISAM    | utf8mb4_general_ci  | 35.0 KiB     | -        |
+| **tb_trainings**          | 73       | MyISAM    | utf8mb4_general_ci  | 119.6 KiB    | -        |
+| **vw_brk_by_year**        | ~0       | View      | ---                 | -            | -        |
+| **vw_brk_pool**           | ~0       | View      | ---                 | -            | -        |
+| **vw_brk_tranid_asc**     | ~0       | View      | ---                 | -            | -        |
+| **vw_brk_tranid_desc**    | ~0       | View      | ---                 | -            | -        |
+| **vw_brk_tran_ledgerid_asc** | ~0    | View      | ---                 | -            | -        |
+| **vw_brk_tran_ledgerid_desc**| ~0    | View      | ---                 | -            | -        |
+| **vw_calc_weight_by_year**| ~0       | View      | ---                 | -            | -        |
+| **vw_cash_tran_asc**      | ~0       | View      | ---                 | -            | -        |
+| **vw_cash_tran_desc**     | ~0       | View      | ---                 | -            | -        |
+| **vw_detail_sums_by_year**| ~0       | View      | ---                 | -            | -        |
+| **vw_ecobricks_count_by_year**| ~0    | View      | ---                 | -            | -        |
+| **vw_ecobricks_desc**     | ~0       | View      | ---                 | -            | -        |
+| **vw_ecobrick_tran_desc** | ~0       | View      | ---                 | -            | -        |
+| **vw_exp_by_year_category**| ~0      | View      | ---                 | -            | -        |
+| **vw_exp_cash_tran_desc** | ~0       | View      | ---                 | -            | -        |
+| **vw_gallery_feed**       | ~0       | View      | ---                 | -            | -        |
+| **vw_rev_by_year_category**| ~0      | View      | ---                 | -            | -        |
+| **vw_rev_cash_tran_desc** | ~0       | View      | ---                 | -            | -        |
+| **vw_sum_aes_brk**        | ~0       | View      | ---                 | -            | -        |
+| **vw_sum_brk_total**      | ~0       | View      | ---                 | -            | -        |
+| **vw_sum_cash_aes**       | ~0       | View      | ---                 | -            | -        |
+| **vw_top_10_last_month**  | ~0       | View      | ---                 | -            | -        |
+| **vw_tot_exp_by_year**    | ~0       | View      | ---                 | -            | -        |
+| **vw_tot_rev_by_year**    | ~0       | View      | ---                 | -            | -        |
+| **vw_weight_by_year**     | ~0       | View      | ---                 | -            | -        |
 
 
 
