@@ -1,6 +1,6 @@
 ## tb_ecobrickers
 
-Our core GoBrik user account table.  This interacts intimately with the buwana user_tb.
+Our core GoBrik user account table.  This interacts intimately with the [Buwana users_tb](Buwana-Users-Table).
 
 
 
@@ -59,3 +59,6 @@ Our core GoBrik user account table.  This interacts intimately with the buwana u
 | **community_id**              | int               | 11      | KEY (`fk_community`)  | -      |
 | **country_id**                | int               | 11      |                       | -      |
 | **legacy_knack_id**           | char              | 24      |                       | -      |
+
+
+**Nomenclature note:** In the GoBrik table we write table names with tb_ at the start of the table name (using a plural noun i.e. ecobricks, ecobrickers, etc) if it is only used on GoBrik. On the buwana database we add the _tb at the end of the name (using a plural nound i.e. users, countries, watershed, etc.). On the GoBrik database, if a table is mirrored on Buwana, we name it the same as on the Buwana database (i.e. communities_tb, languages_tb, countries_tb etc.)
