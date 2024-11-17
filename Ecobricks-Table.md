@@ -1,4 +1,4 @@
-##tb_ecobricks
+## tb_ecobricks
 
 One of the most important tables in our GoBrik database and in the Brikchain is our ecobricks table. Here, the essential information of each ecobrick that is made is stored. The following is a breakdown of the fields and the views contained in this table.
 
@@ -60,7 +60,7 @@ One of the most important tables in our GoBrik database and in the Brikchain is 
 | **country_id**               | int(11)          | ID of the associated country.                                                                                                                                                                |
 
 
-###Views
+### Views
 
 | View Name                    | Description                                                                                  |
 |------------------------------|----------------------------------------------------------------------------------------------|
