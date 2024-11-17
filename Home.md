@@ -4,23 +4,6 @@ Here we document the way our app's code works in order to maintain and develop G
 
 GoBrik 3.0 is built upon our own Buwana account credential system using the earthenAuth database.  For the moment, the core functionality of the system is included here in the GoBrik 3 repository.  Here is a breakdown of the repository's main sections:
 
-* **api** These are public facing PHP files that will provide us and our apps with functionality
-* **en / es / id / fr** : These directories contain the active languages of the app
-* **files**: Where we keep pdfs and text files (such as our terms of use) used on the app.
-* **translations:** Here are the javascript const files containing the languages scripts for every pages
-* **scripts**: These are the various php and javascript files that our pages use
-* **stylesheets**: The various stylesheets used by the app
-* **includes**: These are unique segments of code that are used by specific content pages at the start of the page.
-* **briks**: This directory is not listed in github, but is on our server and contains all the brikchain photos
-* **meta**: This page contains the page and language specific meta tags for our content pages
-* **fonts**: GoBrik typographic files
-* **pdfs**: this page is on the server with GEA documents
-* **webp**: Our content page webps graphics
-* **svgs**: Our content page svgs graphics
-* **dials**: the image that make up our G2 plastic transition score meter.  Not yet impliment in G3.
-* **Icons**: GoBrik core icons
-
-
 
 ## Buwana Login
 
