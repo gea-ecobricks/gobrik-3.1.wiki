@@ -5,33 +5,49 @@ https://github.com/gea-ecobricks/gobrik-3.0/blob/main/en/login.php
 
 Let's go step by step through the page layout:
 
-## 1. Set the language
+## 1. Call the authentication helper.  This loads all the generic functions for our pages.  In particular login and session functions that set the value of is_logged_in.  Error reporting can also be turned off and on this page for the entire app (i.e. for beta vs live).
+
+require_once '../earthenAuth_helper.php'; 
+
+## 2.  Set page variables
+
+$lang = basename(dirname($_SERVER['SCRIPT_NAME']));
+$version = '0.773';
+$page = 'login';
+$lastModified = date("Y-m-d\TH:i:s\Z", filemtime(__FILE__));
+
+This sets up the page variable so that we can load the relevants include and meta pages.  The variable also freshens the css and js files for the page.
+
+## 3.  Then we check if the user is already logged in:
 
 
-`<?php`
-`$directory = basename(dirname($_SERVER['SCRIPT_NAME']));`
-`$lang = $directory;`
-`$version = '0.33';`
-`$page = 'login';`
-`$lastModified = date("Y-m-d\TH:i:s\Z", filemtime(__FILE__));`
+// Check if user is logged in and session active
+if ($is_logged_in) {
+    $buwana_id = $_SESSION['buwana_id'] ?? ''; // Retrieve buwana_id from session
 
-`echo '<!DOCTYPE html>`
-`<html lang="' . $lang . '">`
-`<head>`
-`<meta charset="UTF-8">`
-`';`
+## 4.  If so then we grab the user's core data for the layout of the page:
 
-
-This first bit of code grabs the language directory name from the URL.  For example, if you're visiting from gobrik.com/en/login.php the script will grab the "en" and save it as the $lang variable.  Using this, we then start to customize the page (first by setting the html lang!).
-
-## 2. Error Reporting
-
-This bit of code turns on and off php error reporting.  For the live site, we can turn this off.
-
-`error_reporting(E_ALL);`
-`ini_set('display_errors', 1);`
-
+    // Fetch the user's location data
+    $user_continent_icon = getUserContinent($buwana_conn, $buwana_id);
+    $user_location_watershed = getWatershedName($buwana_conn, $buwana_id);
+    $user_location_full = getUserFullLocation($buwana_conn, $buwana_id);
+    $gea_status = getGEA_status($buwana_id);
+    $user_community_name = getCommunityName($buwana_conn, $buwana_id);
+    $first_name = getFirstName($buwana_conn, $buwana_id);
 ## 3. Load the custom css, header and custom meta-tags
+
+## 3 B.  If the user is not logged in, often we'll direct to login:
+
+} else {
+    // Redirect to login page with the redirect parameter set to the current page
+    echo '<script>
+        alert("Please login before viewing this page.");
+        window.location.href = "login.php?redirect=' . urlencode($page) . '";
+    </script>';
+    exit();
+}
+
+4.  Layout the page specic assets:
 
 `<?php require_once ("../includes/login-inc.php");?>`
 
@@ -39,7 +55,7 @@ Alot happens in this include!  But basically this sets up the top of the page.  
 
 This file contains the link to ../header-2024.php   This is the same header used by all the other pages to show the top menu, the intro show, the modal-dialogues, the main-menu, etc.  More on the header in another page!
 
-## 4.  Page Content
+## 5.  Page Content
 
 `<div class="splash-content-block"></div>`
 `<div id="splash-bar"></div>`
@@ -49,13 +65,13 @@ Now the page's html starts.  But wait!  Its important to note that in fact the d
 
 Notice how the form-submission box has a height of 100vh.  For certain pages that have limited content and need high bang for their landing buck... this ensures the content of the page (like in this case the login box) is fully presented to the user in one view.
 
-## 5.  Footer
+## 6.  Footer
 
 `<?php require_once ("../footer-2024.php");?>`
 
 This loads our footer in its full glory!  No need to worry about any of the many details of this complicated html component.  This include does it all.
 
-## 6.  Language includes
+## 7.  Language includes
 
 
 `<script src="../translations/core-en.js?v=<?php echo ($version); ;?>"></script>`
@@ -71,11 +87,11 @@ This loads our footer in its full glory!  No need to worry about any of the many
 
 This is important.  The footer contains the links that load the lists of data-land-id snippets for the page. Depending on the language that the user has chosen, the user is in that language directory (i.e. en/login.php).  And that directory is used to set the languagSwitcher function (declared in the header.php) that then sets the language of the page by using one of the files above.
 
-## 6. Custom Scripts
+## 8. Custom Scripts
 
 Its usually best to put scripts at the bottom of the page so that the full page has loaded by the time they are activated and used.  This is the spot for that.
 
-## 7. Custom Modals
+## 9. Custom Modals
 
 
 `<script type="text/javascript">`
