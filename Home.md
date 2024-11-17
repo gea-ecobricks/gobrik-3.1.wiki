@@ -34,6 +34,10 @@ Our vision is that Buwana accounts will be an open, non-proprietary credentials 
 
 Buwana accounts are stored and managed in a database separate from GoBrik.  Our vision is that this account system will be useable by other regenerative apps as a credential management system independent of GoBrik-- yet will allow connectivity along community and ecological core user data between these apps.
 
+* Nomenclature note *:  In the GoBrik table we write table names with tb_ at the start of the table name (using a plural noun i.e. ecobricks, ecobrickers, etc) if it is only used on GoBrik.  On the buwana database we add the _tb at the end of the name (using a plural nound i.e. users, countries, watershed, etc.).  On the GoBrik database, if a table is mirrored on Buwana, we name it the same as on the Buwana database (i.e. communities_tb, languages_tb, countries_tb etc.)
+
+
+
 Buwana accounts use a database seperate from GoBrik.  This is the EarthenAuth Database which holds the accounts for users to use GoBrik (and in the future our other apps!). 
 
 | Table Name             | Purpose                                                                                              | Status  |
@@ -56,7 +60,9 @@ Buwana accounts use a database seperate from GoBrik.  This is the EarthenAuth Da
 
 ## GoBrik Ecobricker Database
 
-The core of the goBrik app:
+The core of the goBrik app.
+
+
 
 | Table Name                | Rows     | Type      | Collation           | Status  |
 |---------------------------|----------|-----------|---------------------|---------|
@@ -67,14 +73,13 @@ The core of the goBrik app:
 | **load_cash_transaction** | 1,389    | MyISAM    | utf8mb4_general_ci  | ??  |
 | **[tb_brik_transaction](Brikcoin-transaction-table)**    | 164,328  | MyISAM    | utf8mb4_general_ci  | Used. Innactive  |
 | **[tb_cash_transaction](Cash-Transaction-Table)**   | 1,389    | MyISAM    | utf8mb4_general_ci  | Used. Innactive  |
-| **tb_ecobrickers**        | 24,969   | InnoDB    | utf8mb4_general_ci  | Active  |
+| **[tb_ecobrickers](Ecobrickers-Table)**        | 24,969   | InnoDB    | utf8mb4_general_ci  | Active  |
 | **tb_ecobrickers_zero**   | 5,163    | MyISAM    | utf8mb4_general_ci  | ???  |
 | **[tb_ecobricks](Ecobricks-Table)**          | ~122,105 | InnoDB    | utf8mb4_general_ci  | Active  |
 | **tb_projects**           | 63       | MyISAM    | utf8mb4_general_ci  | Not Active  |
 | **tb_static_calc_data**   | 1        | MyISAM    | utf8mb4_general_ci  | ???  |
 | **tb_temp_YMDT**          | 136      | MyISAM    | utf8mb4_general_ci  | Not Active  |
 | **tb_trainings**          | 73       | MyISAM    | utf8mb4_general_ci  | Not Active  |
-
 
 
 
