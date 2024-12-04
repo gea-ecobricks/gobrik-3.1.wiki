@@ -1,8 +1,8 @@
-## Welcome to the Gobrik 3.0 wiki!
+## Welcome to the Gobrik 3.1 wiki!
 
 Here we document the way our app's code works in order to maintain and develop GoBrik into the future according to our 2024 [road map](Road-Map).
 
-GoBrik 3.0 is built upon our GoBrik database and our own Buwana account credential system using the earthenAuth database.  For the moment, the core functionality of the system is included here in the GoBrik 3 repository.  
+GoBrik 3.1 is built upon our GoBrik database and our own Buwana account credential system using the earthenAuth database.  For the moment, the core functionality of the system is included here in the GoBrik 3 repository.  
 
 Here is a breakdown of the repository's directories:
 
