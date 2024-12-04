@@ -1,10 +1,10 @@
 We're on track in our [Road Map](Road-Map) to link our Buwana Accounts with our Moodle learning system.  To do so, we need to ensure our [Buwana users_tb](Buwana-Users-Table) matches the moodle account system default.  Here's the moodle account table.  See the right column for our proposed match to the buwana user_tb:
 
-| Field Name            | Type      | Length | Buwana Match |
-|------------------------|-----------|--------|--------------|
-| **id**                | int       | 10     | user_id        |
-| **auth**              | char      | 20     |              |
-| **confirmed**         | int       | 1      |              |
+| Field Name            | Type      | Length | Buwana Match |  Notes         |
+|------------------------|-----------|--------|--------------|---------------|
+| **id**                | int       | 10     | user_id        |               |
+| **auth**              | char      | 20     |              |                 |
+| **confirmed**         | int       | 1      |              |                 |
 | **policyagreed**      | int       | 1      |              |
 | **deleted**           | int       | 1      |              |
 | **suspended**         | int       | 1      |              |
