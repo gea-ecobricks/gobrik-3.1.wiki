@@ -18,8 +18,8 @@ Edit all ecobricks
 We're now in the process of deploying a code block that let's us limit which users use which page-- for example on the page admin-review.  Here's the latest version of the code block (for Alan's review!):
 
 `
-// LOGIN AND ROLE CHECK:
-//Check if the user is logged in, if not send them to login.
+LOGIN AND ROLE CHECK:
+Check if the user is logged in, if not send them to login.
 if (!isLoggedIn()) {
     header("Location: login.php");
     exit();
