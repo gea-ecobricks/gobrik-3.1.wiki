@@ -2,24 +2,29 @@ On GoBrik we now use three levels of classification to orchestrate the use of th
 
 ## Roles
 
-Admin
-User
-Validator Team
-Dev Team
+* Admin
+* User
+* Validator
+* Dev
 
 ## GEA Status
 
-Ecobricker
-Trainer
+* Ecobricker
+* Trainer
+* Master Trainer
+
 
 ## Permissions
-Edit all ecobricks
+* Edit all ecobricks
+* Delete users
+* Delete ecobricks
+* Change user roles
 
 We're now in the process of deploying a code block that let's us limit which users use which page-- for example on the page admin-review.  Here's the latest version of the code block (for Alan's review!):
 
 `
-LOGIN AND ROLE CHECK:
-Check if the user is logged in, if not send them to login.
+// LOGIN AND ROLE CHECK:
+//Check if the user is logged in, if not send them to login.
 if (!isLoggedIn()) {
     header("Location: login.php");
     exit();
@@ -62,6 +67,7 @@ if ($stmt = $gobrik_conn->prepare($query)) {
     exit();
 }
 //END LOGIN AND ROLE CHECK
+
 `
 
 
