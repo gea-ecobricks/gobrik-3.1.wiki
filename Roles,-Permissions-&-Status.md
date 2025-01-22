@@ -22,13 +22,13 @@ On GoBrik we now use three levels of classification to orchestrate the use of th
 
 We're now in the process of deploying a code block that let's us limit which users use which page-- for example on the page admin-review.  Here's the latest version of the code block (for Alan's review!):
 
-`
-// LOGIN AND ROLE CHECK:
-//Check if the user is logged in, if not send them to login.
-if (!isLoggedIn()) {
-    header("Location: login.php");
-    exit();
-}
+```
+`// LOGIN AND ROLE CHECK:`
+`//Check if the user is logged in, if not send them to login.`
+`if (!isLoggedIn()) {`
+    `header("Location: login.php");`
+    `exit();`
+`}`
 
 // User is logged in, proceed to check admin status
 $buwana_id = $_SESSION['buwana_id'];
