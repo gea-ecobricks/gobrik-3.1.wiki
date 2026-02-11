@@ -76,6 +76,8 @@ CREATE TABLE `payments_tb` (
 
 ##Historical Tables
 
+```sql
+
 CREATE TABLE `cash_transactions_tb` (
   `cash_tran_id` int(11) NOT NULL AUTO_INCREMENT,
   `sender_ecobricker` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci DEFAULT NULL,
@@ -119,3 +121,4 @@ CREATE TABLE `cash_transactions_tb` (
   PRIMARY KEY (`cash_tran_id`)
 ) ENGINE=MyISAM AUTO_INCREMENT=5934 DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci	
 
+```
