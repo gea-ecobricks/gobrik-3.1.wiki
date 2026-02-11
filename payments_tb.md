@@ -6,7 +6,7 @@ We're setting up our new Course registration flow on GoBrik.  In so doing we nee
 
 Whereas the cash_trans records will be an archive of stamped bills and receipts for accounting, the payments records is what the actual setup and processing of a payment for a GEA product, service, offset, training, etc. will interface with.
 
-##Uses
+## Uses
 The primary use of payments will be:
 * Registrations for GEA courses
 * Sale of GEA products
@@ -74,7 +74,7 @@ CREATE TABLE `payments_tb` (
 
 ```
 
-##Historical Tables
+## Historical Tables
 
 ```sql
 
