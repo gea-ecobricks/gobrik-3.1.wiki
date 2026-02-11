@@ -40,6 +40,8 @@ Connections to Global Buwana Tables:
 
 ## Base modal:
 
+```sql
+
 CREATE TABLE `payments_tb` (
   `payment_id` bigint unsigned NOT NULL AUTO_INCREMENT,
   `user_id` int NOT NULL,
@@ -69,6 +71,8 @@ CREATE TABLE `payments_tb` (
   CONSTRAINT `payments_tb_ibfk_2` FOREIGN KEY (`subscription_id`) REFERENCES `user_subscriptions_tb` (`subscription_id`) ON DELETE SET NULL,
   CONSTRAINT `payments_tb_ibfk_3` FOREIGN KEY (`plan_id`) REFERENCES `plans_tb` (`plan_id`) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci
+
+```
 
 ##Historical Tables
 
