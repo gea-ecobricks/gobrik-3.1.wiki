@@ -4,7 +4,7 @@
 
 This model lets GoBrik support both **free courses** and **paid courses**, while also introducing a collaborative funding path for trainings that should only proceed once there is enough participant commitment. Instead of collecting money immediately at first registration, the system first records a **pledge**, tracks progress publicly on the course page, and only later asks registrants to complete their payment if the course reaches the required threshold.
 
-The innovative model can then be used by other resonant organizations (like New Forest Aquaponics or Asidiri!) to launch their workshops and trainings.
+The innovative model can then be used by other resonant organizations (like New Forest Aquaponics or Asihdiri!) to launch their workshops and trainings.
 
 At the outset course price will be in Indonesian Rupiahs, however a side menu will allow the user to view the cost in their own currency.
 
@@ -713,4 +713,4 @@ The cleanest and most durable design is to:
 - keep payments,
 - and connect them with clear status transitions.
 
-That gives GoBrik a flexible foundation for this training model now that embodies our principles and can serve other groups (like New Forest Aquaponics or Asidiri!), and also opens the door later to use the same pattern for other campaign-style transactions across the platform.  For example Rere's idea of a kickstarter for new GEA products.
+That gives GoBrik a flexible foundation for this training model now that embodies our principles and can serve other groups (like New Forest Aquaponics or Asihdiri!), and also opens the door later to use the same pattern for other campaign-style transactions across the platform.  For example Rere's idea of a kickstarter for new GEA products.
