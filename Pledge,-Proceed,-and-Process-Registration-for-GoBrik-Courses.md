@@ -1,8 +1,12 @@
 ## Overview
 
-**Pledge, Proceed, and Process Registration** is a threshold-based course enrollment system in which participants first choose and confirm the amount they are willing to contribute toward a training to help reach the minimum funding and participation required for the course to run. Once the threshold is reached, the course is confirmed and participants are invited to complete their payments through the appropriate gateway.
+**Pledge, Proceed, and Process Registration** is an idea by Russell and Paula for instituting a human-friendly GoBrik course registration system that embodies GEA principles.  Our idea is a threshold-based course enrollment system in which participants first choose and confirm the amount they are willing to contribute.  They contribution goes toward attaining the minimum funding and participation required for the course to run. Once the threshold is reached, the course is confirmed and participants are invited to complete their payments through the appropriate gateway.
 
 This model lets GoBrik support both **free courses** and **paid courses**, while also introducing a collaborative funding path for trainings that should only proceed once there is enough participant commitment. Instead of collecting money immediately at first registration, the system first records a **pledge**, tracks progress publicly on the course page, and only later asks registrants to complete their payment if the course reaches the required threshold.
+
+The innovative model can then be used by other resonant organizations (like New Forest Aquaponics or Asidiri!) to launch their workshops and trainings.
+
+At the outset course price will be in Indonesian Rupiahs, however a side menu will allow the user to view the cost in their own currency.
 
 ---
 
@@ -12,7 +16,7 @@ The concept separates the registration journey into **three distinct phases**:
 
 1. **Pledge** — the user selects a contribution amount and confirms their intent to participate.
 2. **Proceed** — the course reaches its required participant count and/or funding threshold and is officially confirmed to run.
-3. **Process** — the system sends payment invitations and collects actual payments through Stripe or Midtrans.
+3. **Process** — the system sends payment invitations and collects actual payments through Stripe (for non-indo users) or Midtrans (for indo users).
 
 This is important because a pledge is **not yet a payment**. It is a recorded commitment attached to a user and a specific training. The training only moves into active payment collection after the system determines that the course can go ahead.
 
@@ -22,15 +26,15 @@ This is important because a pledge is **not yet a payment**. It is a recorded co
 
 ## 1. Course discovery
 
-A user visits a training or course page and reviews the course details.
+The user visits our list of available pending/scheduled course.  They click through to the page that features the training.
 
-The page should clearly indicate whether the course is:
+The course listing page will clearly indicate whether the course is:
 
 - free,
 - fixed-price paid,
 - or threshold-funded using the Pledge, Proceed, and Process model.
 
-For threshold-funded courses, the page should also show:
+For threshold-funded courses, the page will feature a nifty bar graph that shows the course status:
 
 - the minimum participant count,
 - the minimum funding threshold,
@@ -51,19 +55,19 @@ When the user clicks **Register**:
 On the pledge screen, the user sees:
 
 - the default course price,
-- a slider that begins at the standard course price,
-- the option to slide lower or higher,
+- a long vertical slider that begins at the standard course price,
+- the option to slide lower or higher (but we'll start it at the suggested price)
 - a display of the currently selected amount,
 - a currency selector,
 - and explanatory text about how pledging works.
+- The max option will be for the user to pay the entire course base amount (this way a user can pay for a full community workshop-- like the lady in Washington who is poised to do so!)
 
 The desired behavior discussed so far is:
 
 - the course price is stored in Indonesian rupiah,
-- the slider begins at that course price,
 - the slider position begins about two-thirds across the available range,
-- the slider can be moved upward for higher contributions,
-- and it can also be moved downward, even to zero.
+- the slider can be moved right to increase contributions,
+- and it can also be moved left, even to zero.
 
 That means the system supports:
 
@@ -131,7 +135,7 @@ Users receive a message stating that the course will not go ahead and that no pa
 
 ---
 
-## Why the Existing Payment Schema Is a Good Starting Point
+## Database Integration
 
 The current payment schema is already a strong foundation for actual payment collection because it includes:
 
@@ -147,23 +151,7 @@ However, it does **not yet fully model the Pledge phase**. A pledge is not the s
 
 ---
 
-## What the Current Schema Likely Needs
-
-## Important note
-
-The uploaded materials include the proposed payment tables and the high-level stack breakdown, but they do **not** include the full current `tb_training` table definition. Because of that, the recommendations below are based on the system you described and on the new payment schema, not on a verified field-by-field inspection of the existing training table.
-
-The safest path is therefore:
-
-- treat the current payment schema as ready for real payment collection,
-- add explicit pledge and threshold support,
-- and extend the training model to store campaign-style registration settings.
-
----
-
-## Recommended Database Amendments
-
-## A. Amend the training table
+## A. Upgrading the tb_trainings
 
 The training or course table needs fields that define how the threshold model behaves.
 
@@ -400,15 +388,15 @@ Suggested use of existing `payments_tb.status` values:
 
 The training page should be enhanced to show:
 
-- standard course price,
-- whether the course is threshold-funded,
-- minimum participants required,
-- funding goal,
-- current pledged amount,
-- current registrant count,
-- and a progress visualization.
+- standard course price - DONE (needs upgrading)
+- whether the course is threshold-funded, (needs upgrading)
+- minimum participants required, Done
+- funding goal, (needs upgrading)
+- current pledged amount, (needs upgrading)
+- current registrant count, (needs upgrading)
+- and a progress visualization. (needs upgrading)
 
-Recommended visual modules:
+Visual modules:
 
 - **Funding progress bar** — pledged total versus required total.
 - **Participation progress bar** — number of registrants versus required participants.
@@ -559,7 +547,7 @@ When a course is confirmed, the backend should:
 - generate checkout sessions or payment tokens,
 - email users with their payment links.
 
-## 6. Accounting linkage
+## 6. GEA Open BOoks linkage
 
 Once payment is completed:
 
@@ -574,21 +562,16 @@ This fits well with the cash transaction linkage already proposed in the current
 
 ## Stripe API Integration
 
-## Is Stripe compatible with this model?
+Stripe does not need to know about the pledge campaign itself. GoBrik handles the pledge and threshold logic internally. Once the course is confirmed, GoBrik simply passes the final payable amount to Stripe and asks Stripe to collect that amount.  Later our open books is updated.
 
-Yes. Stripe is a good fit for the **Process** stage of this system.
 
-Stripe does not need to know about the pledge campaign itself. GoBrik handles the pledge and threshold logic internally. Once the course is confirmed, GoBrik simply passes the final payable amount to Stripe and asks Stripe to collect that amount.
-
-## Recommended Stripe role in the system
-
-Stripe should be used only after:
+# Stripe should be used only after:
 
 - the user already has a confirmed pledge,
 - the training has reached threshold,
 - and GoBrik has created a real payment record.
 
-At that point, Stripe can:
+# At that point, Stripe can:
 
 - display a secure hosted checkout page,
 - show the exact amount being charged,
@@ -596,7 +579,7 @@ At that point, Stripe can:
 - return the user to GoBrik,
 - and notify GoBrik through webhook events.
 
-## Recommended Stripe implementation pattern
+## GEA Dev Team Recommended Stripe implementation pattern
 
 ### 1. GoBrik creates the payment row
 
@@ -719,9 +702,9 @@ This decision belongs in GoBrik backend logic, not in the UI alone.
 
 ---
 
-## Final Recommendation
+##  Making it happen!
 
-The current GoBrik payment schema is already well-positioned to support the **actual payment processing** side of this feature, especially because it separates payment headers, line items, webhook events, and accounting linkage. The major missing layer is the **pledge-and-threshold logic**, which should be modeled explicitly rather than forcing it into the payment tables too early.
+While this may sound like a big undertaking, in fact, the current GoBrik payment schema is already well-positioned to support the **actual payment processing** side of this feature, especially because it separates payment headers, line items, webhook events, and accounting linkage. The major missing layer is the **pledge-and-threshold logic**, which should be modeled explicitly rather than forcing it into the payment tables too early.
 
 The cleanest and most durable design is to:
 
@@ -730,4 +713,4 @@ The cleanest and most durable design is to:
 - keep payments,
 - and connect them with clear status transitions.
 
-That gives GoBrik a flexible foundation for this training model now, and also opens the door later to use the same pattern for other campaign-style transactions across the platform.
+That gives GoBrik a flexible foundation for this training model now that embodies our principles and can serve other groups (like New Forest Aquaponics or Asidiri!), and also opens the door later to use the same pattern for other campaign-style transactions across the platform.  For example Rere's idea of a kickstarter for new GEA products.
