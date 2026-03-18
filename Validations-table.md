@@ -1,10 +1,3 @@
-localhost:3306/ecobricks_gobrik_msql_db/tb_validations/		https://sgl03.dewaweb.com:2083/cpsess7546210910/3rdparty/phpMyAdmin/index.php?route=/table/sql&db=ecobricks_gobrik_msql_db&table=tb_validations
-Your SQL query has been executed successfully.
-
-show create table `tb_validations`;
-
-
-
 tb_validations	CREATE TABLE `tb_validations` (
   `Ecobrick` varchar(8) DEFAULT NULL,
   `Date/Time Made` varchar(18) DEFAULT NULL,
