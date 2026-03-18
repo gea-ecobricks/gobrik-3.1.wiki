@@ -1,4 +1,4 @@
-tb_validations	CREATE TABLE `tb_validations` (
+`CREATE TABLE `tb_validations` (
   `Ecobrick` varchar(8) DEFAULT NULL,
   `Date/Time Made` varchar(18) DEFAULT NULL,
   `Authenticator version used` varchar(26) DEFAULT NULL,
@@ -62,4 +62,4 @@ tb_validations	CREATE TABLE `tb_validations` (
   `Preset Central Plastic for Sale Balance` varchar(39) DEFAULT NULL,
   `What kind of Ecobrick is this?` varchar(30) DEFAULT NULL,
   `No Show Count  Setfrom Ecobrick` varchar(31) DEFAULT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci	
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci`
