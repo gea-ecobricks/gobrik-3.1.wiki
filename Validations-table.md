@@ -1,10 +1,12 @@
 ## Overview
 
-``` sql
+
 
 # Validations Tables
 
 ## `tb_validations`
+
+``` sql
 
 `CREATE TABLE `tb_validations` (
   `Ecobrick` varchar(8) DEFAULT NULL,
