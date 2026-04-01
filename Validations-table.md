@@ -3,6 +3,9 @@
 
 
 # Validations Tables
+A table containing the criteria for validation of an ecobrick.
+There are a number of questions which the validator answers. Some are the requirements that all valid ecobricks must meet, eg clean plastic, correct density range, correct top. Some are information about the ecobrick such as bottom colour.
+Provided the criteria are met, the algorithm value will allow the ecobrick to be recorded as valid. This value is based across the 3 validations that are carried out by 3 separate validators.
 
 ## `tb_validations`
 
