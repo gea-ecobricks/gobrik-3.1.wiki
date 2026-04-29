@@ -35,19 +35,21 @@ The core of the goBrik app.
 | Table Name                | Rows     | Type      | Collation           | Status  |
 |---------------------------|----------|-----------|---------------------|---------|
 | **communities_tb**        | 2,945    | MyISAM    | utf8mb4_general_ci  | Active  |
-| **continents_tb**         | 8        | InnoDB    | latin1_swedish_ci   | Active  |
-| **countries_tb**          | 149      | InnoDB    | utf8mb4_unicode_ci  | Active  |
-| **load_brk_transaction**  | 150,726  | MyISAM    | utf8mb4_general_ci  | ??  |
-| **load_cash_transaction** | 1,389    | MyISAM    | utf8mb4_general_ci  | ??  |
+| **continents_tb**                    | 8        | InnoDB    | latin1_swedish_ci   | Active  |
+| **countries_tb**                     | 149      | InnoDB    | utf8mb4_unicode_ci  | Active  |
+| **dash_notices_tb**                  | ??       | InnoDB    | utf8mb4_unicode_ci  | Active  |
+| **earthen_mailgun_events_tb**       | ??       | InnoDB    | utf8mb4_unicode_ci  | Active  |
+| **load_brk_transaction**             | 150,726  | MyISAM    | utf8mb4_general_ci  | ??  |
+| **load_cash_transaction**            | 1,389    | MyISAM    | utf8mb4_general_ci  | ??  |
 | **[tb_brik_transaction](Brikcoin-transaction-table)**    | 164,328  | MyISAM    | utf8mb4_general_ci  | Used. Innactive  |
 | **[tb_cash_transaction](Cash-Transaction-Table)**   | 1,389    | MyISAM    | utf8mb4_general_ci  | Used. Innactive  |
 | **[tb_ecobrickers](Ecobrickers-Table)**        | 24,969   | InnoDB    | utf8mb4_general_ci  | Active  |
-| **tb_ecobrickers_zero**   | 5,163    | MyISAM    | utf8mb4_general_ci  | ???  |
+| **tb_ecobrickers_zero**              | 5,163    | MyISAM    | utf8mb4_general_ci  | ???  |
 | **[tb_ecobricks](Ecobricks-Table)**          | ~122,105 | InnoDB    | utf8mb4_general_ci  | Active  |
-| **tb_projects**           | 63       | MyISAM    | utf8mb4_general_ci  | Not Active  |
-| **tb_static_calc_data**   | 1        | MyISAM    | utf8mb4_general_ci  | ???  |
-| **tb_temp_YMDT**          | 136      | MyISAM    | utf8mb4_general_ci  | Not Active  |
-| **tb_trainings**          | 73       | MyISAM    | utf8mb4_general_ci  | Not Active  |
+| **tb_projects**                      | 63       | MyISAM    | utf8mb4_general_ci  | Not Active  |
+| **tb_static_calc_data**              | 1        | MyISAM    | utf8mb4_general_ci  | ???  |
+| **tb_temp_YMDT**                     | 136      | MyISAM    | utf8mb4_general_ci  | Not Active  |
+| **tb_trainings**                     | 73       | MyISAM    | utf8mb4_general_ci  | Not Active  |
 
 
 
