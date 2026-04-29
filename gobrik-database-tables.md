@@ -1,0 +1,1 @@
+Details of database tables in the MySQL database ecobricks_gobrik_msql_db
